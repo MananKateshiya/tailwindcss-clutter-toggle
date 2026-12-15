@@ -1,0 +1,165 @@
+{
+  "name": "tailwindcss-clutter-toggle",
+  "displayName": "TailwindCSS Clutter Toggle",
+  "description": "Non-destructively toggle and visually clip className attributes in JSX and TSX files (per-file or whole project) so you can focus on component logic.",
+  "version": "1.0.0",
+  "publisher": "manan-k",
+"license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "className",
+    "jsx",
+    "tsx",
+    "react",
+    "fold",
+    "clip",
+    "toggle"
+  ],
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "tailwindClutter.toggleFile",
+        "title": "Toggle className Clipping (Current File)",
+        "category": "TailwindCSS Clutter",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "tailwindClutter.toggleProject",
+        "title": "Toggle className Clipping (Whole Project)",
+        "category": "TailwindCSS Clutter",
+        "icon": "$(folder)"
+      },
+      {
+        "command": "tailwindClutter.clipProject",
+        "title": "Clip className in Whole Project",
+        "category": "TailwindCSS Clutter"
+      },
+      {
+        "command": "tailwindClutter.unclipProject",
+        "title": "Show className in Whole Project",
+        "category": "TailwindCSS Clutter"
+      },
+      {
+        "command": "tailwindClutter.toggleClipMode",
+        "title": "Switch Clip Mode (Attribute / Value)",
+        "category": "TailwindCSS Clutter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tailwindClutter.toggleFile",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus && (editorLangId == javascriptreact || editorLangId == typescriptreact)"
+      },
+      {
+        "command": "tailwindClutter.toggleProject",
+        "key": "ctrl+alt+shift+t",
+        "mac": "cmd+alt+shift+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tailwindClutter.toggleFile",
+          "when": "editorLangId == javascriptreact || editorLangId == typescriptreact",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tailwindClutter.toggleFile",
+          "when": "editorLangId == javascriptreact || editorLangId == typescriptreact",
+          "group": "navigation"
+        },
+        {
+          "command": "tailwindClutter.toggleProject",
+          "when": "editorLangId == javascriptreact || editorLangId == typescriptreact",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TailwindCSS Clutter Toggle",
+      "properties": {
+        "tailwindClutter.clipMode": {
+          "type": "string",
+          "enum": [
+            "attribute",
+            "value"
+          ],
+          "enumDescriptions": [
+            "Clip the entire className attribute (e.g., className=\"...\" -> ⋯).",
+            "Keep className=\"\" or className={} visible and clip only the inner value (e.g., className=\"⋯\")."
+          ],
+          "default": "attribute",
+          "description": "Controls whether the entire className attribute or only its value is visually clipped."
+        },
+        "tailwindClutter.placeholder": {
+          "type": "string",
+          "default": "⋯",
+          "description": "Placeholder text displayed in place of clipped className content."
+        },
+        "tailwindClutter.showClassCount": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the number of utility classes next to the placeholder for static string className values (e.g., ⋯ 6)."
+        },
+        "tailwindClutter.unfoldOnCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically reveal a clipped className when your cursor or selection is on its line(s)."
+        },
+        "tailwindClutter.minLength": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Minimum inner value length required before clipping a className (0 clips all className attributes)."
+        },
+        "tailwindClutter.attributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "className"
+          ],
+          "description": "JSX attribute names to clip."
+        },
+        "tailwindClutter.supportedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "javascriptreact",
+            "typescriptreact"
+          ],
+          "description": "VS Code language IDs where className clipping is active."
+        }
+      }
+    }
+  }
+}
