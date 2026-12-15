@@ -1,18 +1,31 @@
-# TailwindCSS Clutter Toggle
-
-**Hide Tailwind CSS visual noise in `.jsx` and `.tsx` files with a single shortcut — without touching your code.**
+<div align="center">
+  <img src="images/icon.png" alt="TailwindCSS Clutter Toggle icon" width="112">
+  <h1>TailwindCSS Clutter Toggle</h1>
+  <p><strong>Hide Tailwind CSS visual noise in <code>.jsx</code> and <code>.tsx</code> files with a single shortcut — without touching your code.</strong></p>
+</div>
 
 Reading complex React components packed with long `className` utility strings makes it harder to follow component structure, props, and conditional logic. **TailwindCSS Clutter Toggle** visually collapses `className` attributes into compact, unobtrusive pills (`⋯`) so you can focus on your logic, and brings them right back whenever you need them.
 
 > **Non-Destructive by Design:** This extension uses native VS Code editor decorations. It **does not modify, format, or save** changes to your files, never creates dirty tabs, and never affects Git diffs.
 
+**On this page:** [Before & After](#before--after) · [Features](#features) · [Usage](#usage) · [Extension Settings](#extension-settings) · [Installation](#installation) · [About the Author](#about-the-author) · [Support the Project](#support-the-project) · [License](#license)
+
 ---
 
 ## Before & After
 
-| Before (TailwindCSS Clutter Visible) | After (Clean Logic — `Ctrl+Alt+T` / `Cmd+Alt+T`) |
-| :---: | :---: |
-| ![Before toggling TailwindCSS Clutter](images/before.png) | ![After toggling TailwindCSS Clutter](images/after.png) |
+### BEFORE — TailwindCSS Clutter Visible
+
+<p align="center">
+  <img src="images/before.png" alt="Before toggling TailwindCSS Clutter" width="50%">
+</p>
+
+### AFTER — Clean Logic (`Ctrl+Alt+T` / `Cmd+Alt+T`)
+
+<p align="center">
+  <img src="images/after.png" alt="After toggling TailwindCSS Clutter" width="50%">
+</p>
+
 ---
 
 ## Features
@@ -34,7 +47,7 @@ Reading complex React components packed with long `className` utility strings ma
 ### Keyboard Shortcuts
 
 | Action | Windows / Linux | macOS |
-| :--- | :--- | :--- |
+| :--- | :---: | :---: |
 | **Toggle `className` in Current File** | `Ctrl+Alt+T` | `Cmd+Alt+T` |
 | **Toggle `className` in Whole Project** | `Ctrl+Alt+Shift+T` | `Cmd+Alt+Shift+T` |
 
@@ -56,7 +69,7 @@ Reading complex React components packed with long `className` utility strings ma
 Customize behavior in VS Code **Settings** (`Ctrl+,` / `Cmd+,`) under **TailwindCSS Clutter Toggle**:
 
 | Setting | Default | Description |
-| :--- | :--- | :--- |
+| :--- | :---: | :--- |
 | `tailwindClutter.clipMode` | `"attribute"` | `"attribute"` clips the entire `className=...`; `"value"` keeps `className=""` / `className={}` and clips only the inner value. |
 | `tailwindClutter.placeholder` | `"⋯"` | Text displayed inside the clipped badge. |
 | `tailwindClutter.showClassCount` | `true` | Displays the utility class count next to the badge for static strings (e.g., `⋯ 6`). |
@@ -85,10 +98,12 @@ Built by **Manan K** — a software engineer focused on web development, develop
 
 If **TailwindCSS Clutter Toggle** makes reading your React components cleaner and saves you time every day, consider buying me a coffee!
 
-<a href="https://www.buymeacoffee.com/manankateshiya" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 120px !important;width: 424px !important;" height="60" width="217"></a>
+<p align="center">
+  <a href="https://www.buymeacoffee.com/manankateshiya" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 120px !important;width: 424px !important;" height="60" width="217"></a>
+</p>
 
 ---
 
 ## License
 
-See [LICENSE](LICENSE)
+See [LICENSE](LICENSE).
